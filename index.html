@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هاي روما 😍❤</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(45deg, #ff69b4, #ffb6c1, #ffc0cb);
+            background-size: 400% 400%;
+            animation: gradientShift 5s ease infinite;
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* خلفية قلوب وكلمات متحركة */
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            color: rgba(255, 255, 255, 0.7);
+            animation: float 6s linear infinite;
+        }
+        .word {
+            position: absolute;
+            font-size: 1.5em;
+            color: rgba(255, 255, 255, 0.5);
+            animation: fadeInOut 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        #password-section {
+            display: block;
+        }
+
+        #password-input {
+            padding: 10px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        #submit-btn {
+            padding: 10px 20px;
+            font-size: 1.2em;
+            background-color: #ff1493;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        #submit-btn:hover {
+            background-color: #ff69b4;
+        }
+
+        #message-section {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #message-icon {
+            font-size: 4em;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        #message {
+            display: none;
+            opacity: 0;
+            transform: scale(0.9);
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            font-size: 1.2em;
+            line-height: 1.6;
+            text-align: justify;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+            transition: all 0.5s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 500px) {
+            h1 { font-size: 2em; }
+            #message { font-size: 1em; padding: 15px; }
+            .heart { font-size: 1.5em; }
+            .word { font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts-container"></div>
+    <h1>هاي روما 😍❤</h1>
+
+    <div id="password-section">
+        <input type="password" id="password-input" placeholder="ادخلي الباسورد">
+        <br>
+        <button id="submit-btn">دخول</button>
+    </div>
+
+    <div id="message-section">
+        <div id="message-icon">💌</div>
+        <p>اضغطي على الظرف… في كلام مستنيك 💗</p>
+        <div id="message">
+            في ناس وجودهم في الحياة بيعمل فرق من غير ما يحاولوا، مجرد وجودهم بيهدي، بيطمن، وبيخلي اليوم أخف.<br>
+            وانتي من الناس دي…<br>
+            كل مرة أفكر فيك ألاقي نفسي مبتسم من غير سبب واضح، يمكن عشان في طاقة حلوة كدا بتيجي مع اسمك، أو عشان إحساسك صادق وبسيط.<br>
+            بحب فيك إنك طبيعية، مفيش تصنع ولا ادعاء، كل حاجة فيك طالعة على حقيقتها، وده نادر.<br>
+            بحب كلامك العفوي، ضحكتك الحلوة<br>
+            بحب ابتسامتك يا روما<br>
+            بحب هزارك معايا<br>
+            بحب لما نكون متجمعين ونهزر ونضحك<br>
+            انتي الوحيد اللي بتسمعيني ❤<br>
+            في كل المشاكل دي انتي اللي بتونسيني وكل لما أشوف ضحكتك كل الهموم بتزول 😍❤
+        </div>
+    </div>
+
+    <script>
+        // إنشاء قلوب وكلمات متحركة عشوائيًا
+        const heartsContainer = document.getElementById('hearts-container');
+        const words = ['حب', 'قلبي', 'روما', 'سعادة', 'ضحكة'];
+        for (let i = 0; i < 20; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 6 + 's';
+            heartsContainer.appendChild(heart);
+        }
+        for (let i = 0; i < 10; i++) {
+            const word = document.createElement('div');
+            word.className = 'word';
+            word.textContent = words[Math.floor(Math.random() * words.length)];
+            word.style.left = Math.random() * 100 + '%';
+            word.style.top = Math.random() * 100 + '%';
+            word.style.animationDelay = Math.random() * 4 + 's';
+            heartsContainer.appendChild(word);
+        }
+
+        // منطق كلمة المرور
+        document.getElementById('submit-btn').addEventListener('click', function() {
+            const password = document.getElementById('password-input').value;
+            if (password === 'روما') {
+                document.getElementById('password-section').style.display = 'none';
+                document.getElementById('message-section').style.display = 'flex';
+            } else {
+                alert('الباسورد غلط! جربي تاني.');
+            }
+        });
+
+        // دعم زر Enter للباسورد
+        document.getElementById('password-input').addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('submit-btn').click();
+            }
+        });
+
+        // عرض الرسالة عند النقر على الأيقونة مع Transition
+        document.getElementById('message-icon').addEventListener('click', function() {
+            const message = document.getElementById('message');
+            if (message.style.display === 'block') {
+                message.style.opacity = '0';
+                message.style.transform = 'scale(0.9)';
+                setTimeout(() => message.style.display = 'none', 500);
+            } else {
+                message.style.display = 'block';
+                setTimeout(() => {
+                    message.style.opacity = '1';
+                    message.style.transform = 'scale(1)';
+                }, 10);
+            }
+        });
+    </script>
+</body>
+      </html>
